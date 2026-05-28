@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InVentalGo Dashboard</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Glassmorphic Dashboard Panel -->
+    <aside class="dashboard-panel">
+      <header class="panel-header">
+        <div class="logo-area">
+          <i class="fa-solid fa-satellite-dish pulse-icon"></i>
+          <h1>InVentalGo <span class="badge">PRO</span></h1>
+        </div>
+        <p class="subtitle">Monitoreo Satelital en Tiempo Real</p>
+      </header>
+
+      <!-- Connection & Status -->
+      <section class="status-section card">
+        <div class="status-indicator">
+          <span class="status-dot offline" id="status-dot"></span>
+          <span class="status-text" id="status-text">Esperando señal...</span>
+        </div>
+        <div class="last-ping" id="last-ping-container">
+          <i class="fa-regular fa-clock"></i> Último reporte: <span id="last-ping-time">N/A</span>
+        </div>
+      </section>
+
+      <!-- Realtime Telemetry Grid -->
+      <section class="telemetry-grid">
+        <!-- Speed -->
+        <div class="telemetry-card card">
+          <div class="card-icon speed-icon">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <div class="card-content">
+            <h3>Velocidad</h3>
+            <p class="value"><span id="speed-value">0.0</span> <span class="unit">km/h</span></p>
+          </div>
+        </div>
+
+        <!-- Battery -->
+        <div class="telemetry-card card">
+          <div class="card-icon battery-icon" id="battery-icon-container">
+            <i class="fa-solid fa-battery-three-quarters" id="battery-icon"></i>
+          </div>
+          <div class="card-content">
+            <h3>Batería</h3>
+            <p class="value"><span id="battery-value">--</span><span class="unit">%</span></p>
+          </div>
+        </div>
+
+        <!-- Accuracy -->
+        <div class="telemetry-card card">
+          <div class="card-icon accuracy-icon">
+            <i class="fa-solid fa-crosshairs"></i>
+          </div>
+          <div class="card-content">
+            <h3>Precisión</h3>
+            <p class="value"><span id="accuracy-value">0</span> <span class="unit">m</span></p>
+          </div>
+        </div>
+
+        <!-- Coordinates -->
+        <div class="telemetry-card card full-width">
+          <div class="card-icon coords-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="card-content">
+            <h3>Coordenadas GPS</h3>
+            <p class="coords-value" id="coords-value">Esperando coordenadas...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions & Controls -->
+      <footer class="panel-footer">
+        <button id="btn-recenter" class="btn btn-primary" disabled>
+          <i class="fa-solid fa-location-crosshairs"></i> Centrar en Dispositivo
+        </button>
+        <button id="btn-clear-history" class="btn btn-secondary">
+          <i class="fa-solid fa-trash-can"></i> Borrar Historial
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Leaflet Library JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Socket.io Library JS -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- App JS -->
+  <script src="app.js"></script>
+</body>
+</html>
